@@ -1,0 +1,41 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Android SDK packages
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;34.0.0" "platforms;android-34" >/dev/null
+      - name: Signing key from secrets (optional)
+        env:
+          KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "SIGNING_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No SIGNING_KEYSTORE_B64 secret, so this build uses a throwaway development key."
+          fi
+      - name: Build
+        env:
+          SIGNING_ALIAS: ${{ secrets.SIGNING_ALIAS }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+          APP_FILE_NAME: Growth-Plan
+        run: |
+          [ -n "$SIGNING_ALIAS" ] || unset SIGNING_ALIAS
+          [ -n "$SIGNING_PASSWORD" ] || unset SIGNING_PASSWORD
+          bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Growth-Plan
+          path: dist/*.apk

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dele&#39;s Growth Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a single narrow column like a site logbook; summary gauge on top, tabs, then ticked steps. */
+:root{
+  --bg:#eef1f0; --surface:#ffffff; --ink:#15242b; --muted:#54656d; --line:#d2dad8;
+  --accent:#1b6f62; --accent-soft:#d8ebe6; --on-accent:#ffffff; --good:#2c7a4d;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f191e; --surface:#17242b; --ink:#e6eeec; --muted:#9db0b6; --line:#2a3a42;
+    --accent:#57c2ad; --accent-soft:#1c3531; --on-accent:#0f191e; --good:#63c08c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f191e; --surface:#17242b; --ink:#e6eeec; --muted:#9db0b6; --line:#2a3a42;
+  --accent:#57c2ad; --accent-soft:#1c3531; --on-accent:#0f191e; --good:#63c08c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:2.1rem;font-weight:700}
+h2{font-size:1.5rem}
+h3{font-size:1.2rem}
+p{margin:0}
+.sub{color:var(--muted);margin-top:6px;max-width:60ch}
+.gauge{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.gauge-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.gauge-num{font-family:var(--display);font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums}
+.gauge-num small{font-size:1rem;font-weight:500;color:var(--muted)}
+.bar{height:10px;background:var(--accent-soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+.next{font-size:.92rem;color:var(--muted)}
+.next b{color:var(--ink);font-weight:600}
+.sync{font-size:.8rem;color:var(--muted)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;position:sticky;top:0;background:var(--bg);padding-top:8px;z-index:2}
+.tab{font:inherit;font-family:var(--display);font-size:1.1rem;font-weight:600;letter-spacing:.02em;white-space:nowrap;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.blocks{display:flex;flex-direction:column;gap:18px}
+.intro{max-width:62ch}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.phase-head{padding:14px 16px 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.phase-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.when{font-family:var(--display);font-size:1rem;font-weight:600;color:var(--accent);letter-spacing:.03em;text-transform:uppercase}
+.count{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.aim{color:var(--muted);font-size:.95rem}
+.items{list-style:none;margin:0;padding:0}
+.items li+li{border-top:1px solid var(--line)}
+.item{width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:12px 16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.box{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid var(--muted);border-radius:6px;display:grid;place-items:center;color:transparent;font-size:15px;line-height:1;font-weight:700}
+.item[aria-checked="true"] .box{background:var(--good);border-color:var(--good);color:var(--surface)}
+.item[aria-checked="true"] .txt{color:var(--muted);text-decoration:line-through}
+.txt{display:block}
+.why{display:block;font-size:.88rem;color:var(--muted);margin-top:3px}
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.tag{align-self:flex-start;font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:99px}
+.meta{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.habits{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.habit{display:flex;flex-direction:column;gap:6px}
+.habit-name{font-size:.95rem;font-weight:500}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{font:inherit;font-size:.85rem;font-weight:600;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
+.day.today{border-color:var(--accent)}
+.day[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:var(--surface)}
+.note{display:flex;flex-direction:column;gap:6px}
+.note label{font-family:var(--display);font-size:1.2rem;font-weight:600}
+.note .hint{font-size:.88rem;color:var(--muted)}
+textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:110px;width:100%;resize:vertical}
+.sources{font-size:.88rem;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.sources a{color:var(--accent);overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Dele&#39;s Growth Plan</h1>
+    <p class="sub">Personal development, a calmer weekly rhythm and a business for the future.</p>
+  </header>
+  <section class="gauge" aria-label="Overall progress">
+    <div class="gauge-row"><div class="gauge-num" id="num"></div><div class="sync" id="sync">Progress saves on this device</div></div>
+    <div class="bar"><i id="bar" style="width:0%"></i></div>
+    <div class="next" id="next"></div>
+  </section>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
+  <main class="blocks" id="main"></main>
+</div>
+<script>
+var APP = {"id": "growth", "tabs": [{"id": "goals", "label": "Goals", "blocks": [{"kind": "intro", "text": "Four areas of life outside the job title, each with small steps and a clear marker at six and twelve months. The pace is deliberately gentle, with rest counted as part of the plan."}, {"kind": "phase", "when": "Communication", "title": "Speak with ease, in your own quiet way", "aim": "Clear, calm communication that suits a quieter person. No need to become loud.", "items": [{"id": "p1", "text": "Bring one prepared question or comment to every team meeting, four weeks running", "why": ""}, {"id": "p2", "text": "Record a two-minute voice note each workday explaining one thing you did", "why": "Listen back once a week. You will hear yourself improve."}, {"id": "p3", "text": "Read or listen to one book on communication", "why": "Quiet by Susan Cain is a kind place to start."}, {"id": "p4", "text": "Visit a Toastmasters club as a guest", "why": "You can simply watch on the first visit."}, {"id": "p5", "text": "By May 2027: lead a customer handover from start to finish and ask for feedback", "why": ""}, {"id": "p6", "text": "By November 2027: give a ten-minute talk or toolbox talk to a group", "why": ""}]}, {"kind": "phase", "when": "Learning and memory", "title": "Rebuild the study habit so it gives energy back", "aim": "Short sessions, real rest days, and recall practice that shows your progress.", "items": [{"id": "p7", "text": "Set a small minimum: ten minutes counts as a session", "why": "Four sessions a week, never seven."}, {"id": "p8", "text": "End each session by writing three things you remember without looking", "why": ""}, {"id": "p9", "text": "Once a week, explain one topic aloud as if you were teaching it", "why": ""}, {"id": "p10", "text": "Finish one book a month", "why": "Audiobooks count."}, {"id": "p11", "text": "By May 2027: keep the four-session week for eight weeks in a row", "why": ""}, {"id": "p12", "text": "By November 2027: twelve books finished and a page of notes on each", "why": ""}]}, {"kind": "phase", "when": "Health, rest and energy", "title": "Protect the energy everything else runs on", "aim": "Sleep, movement and proper time off.", "items": [{"id": "p13", "text": "Keep a regular bedtime on work nights for two weeks and note how you feel", "why": ""}, {"id": "p14", "text": "Move twice a week for 30 minutes: a walk, the gym or a sport", "why": ""}, {"id": "p15", "text": "Keep one evening a week with nothing planned", "why": "Rest is part of the plan."}, {"id": "p16", "text": "Plan one enjoyable outing a month in the North East", "why": ""}]}, {"kind": "phase", "when": "Family and money", "title": "Build a steady base for the people who matter", "aim": "Protected family time and simple money foundations.", "items": [{"id": "p17", "text": "Fix a weekly family time that work and study never take", "why": ""}, {"id": "p18", "text": "Write a simple monthly budget and follow it for three months", "why": ""}, {"id": "p19", "text": "Start an emergency fund and set your own target in months of costs", "why": ""}, {"id": "p20", "text": "Check your workplace pension: what you pay in and what the company adds", "why": ""}, {"id": "p21", "text": "Write down what a secure future looks like for your family in five years", "why": "Housing, schooling and savings."}]}]}, {"id": "week", "label": "This week", "blocks": [{"kind": "habits", "title": "Weekly habits", "habits": [{"id": "h1", "text": "Learning session (ten minutes counts)"}, {"id": "h2", "text": "Two-minute voice note"}, {"id": "h3", "text": "Spoke up once at work"}, {"id": "h4", "text": "Movement"}, {"id": "h5", "text": "In bed on time"}]}, {"kind": "cards", "cards": [{"tag": "Suggested rhythm", "title": "A week that leaves room to breathe", "body": "Change the days to suit your shifts. On nights away from home, swap reading for audio.", "meta": [["Mon, Tue, Thu", "25 minutes of learning"], ["Wednesday", "Free evening"], ["Friday", "10 minutes listening back to your voice notes"], ["Saturday", "2 hours on the business, in the morning"], ["Sunday", "20-minute weekly review, then family time"]]}]}, {"kind": "note", "id": "reflect", "title": "Weekly reflection", "hint": "What went well, what felt heavy, and one change for next week."}]}, {"id": "business", "label": "Business", "blocks": [{"kind": "intro", "text": "A business built slowly beside the job, sized at three to four hours a week in the first year so it never crowds out rest or family."}, {"kind": "heading", "text": "Three ideas that fit your experience"}, {"kind": "cards", "cards": [{"tag": "Easiest to start", "title": "Technical training and digital learning", "body": "Short courses or an interactive learning app on boilers, steam and HVAC for technicians in the UK and West Africa. It builds on the learning apps you have already started.", "meta": [["Start-up cost", "Low"], ["Conflict with your job", "Low"]]}, {"tag": "Rare skill", "title": "Remote technical support for West African plants", "body": "Commissioning support, fault-finding and operator training for boiler houses running Bosch, Weishaupt and Lamtec equipment, paid by the day or on a retainer.", "meta": [["Start-up cost", "Low"], ["Conflict with your job", "Low to medium. Check your contract."]]}, {"tag": "Longer horizon", "title": "UK boiler-house consultancy", "body": "BG01 compliance reviews, steam trap and efficiency surveys, and operator training. It needs BOAS at manager level, insurance and a UK track record, so plan it for year two or three.", "meta": [["Start-up cost", "Medium"], ["Conflict with your job", "Highest of the three"]]}]}, {"kind": "heading", "text": "Twelve-month path"}, {"kind": "phase", "when": "Nov 2026 to Jan 2027", "title": "Check and choose", "aim": "Make sure you are free to trade, then pick one idea.", "items": [{"id": "b1", "text": "Read your employment contract for clauses on outside work and conflicts of interest", "why": "Ask HR if anything is unclear. Check too whether any conditions on your right to work affect self-employment."}, {"id": "b2", "text": "Score the three ideas for demand, time needed, conflict risk and how much you would enjoy the work", "why": ""}, {"id": "b3", "text": "Choose one idea and park the others in your notes", "why": ""}]}, {"kind": "phase", "when": "Feb to Apr 2027", "title": "Test demand", "aim": "Find out whether people want it before you build it.", "items": [{"id": "b4", "text": "Talk to ten possible customers", "why": "Ask about their problems. Hold back from pitching."}, {"id": "b5", "text": "Write the offer on one page: who it is for, the problem, the result and the price", "why": ""}, {"id": "b6", "text": "Make the smallest version someone could pay for", "why": "One workshop, one module or one support day."}]}, {"kind": "phase", "when": "May to Jul 2027", "title": "First paying customer", "aim": "Earn the first pound and set things up properly.", "items": [{"id": "b7", "text": "Win one paying customer, even at a modest price", "why": ""}, {"id": "b8", "text": "Check HMRC's current rules and register as self-employed, or form a limited company, when you need to", "why": ""}, {"id": "b9", "text": "Open a separate bank account for business money", "why": ""}, {"id": "b10", "text": "Collect one written testimonial", "why": ""}]}, {"kind": "phase", "when": "Aug to Nov 2027", "title": "Repeat and decide", "aim": "Prove it can happen more than once.", "items": [{"id": "b11", "text": "Reach three paying customers", "why": ""}, {"id": "b12", "text": "Put up a simple one-page website with the offer and the testimonial", "why": ""}, {"id": "b13", "text": "Review the year: income, hours and enjoyment. Decide whether to grow, change or stop", "why": ""}]}, {"kind": "note", "id": "biz", "title": "Business notes", "hint": "Idea scores, customer conversations and what you learned."}]}, {"id": "review", "label": "Review", "blocks": [{"kind": "cards", "cards": [{"tag": "Once a month", "title": "Four questions", "body": "Take fifteen quiet minutes on the first Sunday of each month.", "meta": [["1", "What am I proud of this month?"], ["2", "Which goal moved, and which stood still?"], ["3", "Did I rest enough?"], ["4", "What is the one thing to focus on next month?"]]}]}, {"kind": "note", "id": "monthly", "title": "Monthly review", "hint": "Add the month and your answers. Keep earlier months below."}, {"kind": "note", "id": "wins", "title": "Wins", "hint": "Small or large. Read this list on the hard days."}]}]};
+var LS_KEY = "plan-" + APP.id;
+var DAYS = ["M","T","W","T","F","S","S"];
+var state = {done:{}, notes:{}, habits:{}, updated:0};
+var tab = APP.tabs[0].id;
+var ref = null, writing = false, dirty = false, pushTimer = null;
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function normalize(s){s = (s && typeof s === "object") ? s : {};return {done:s.done||{}, notes:s.notes||{}, habits:s.habits||{}, updated:s.updated||0}}
+function loadLocal(){try{var r = localStorage.getItem(LS_KEY); if(r){state = normalize(JSON.parse(r))}}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS_KEY, JSON.stringify(state))}catch(e){}}
+function pad(n){return String(n).padStart(2,"0")}
+function weekKey(){var d = new Date(); d.setDate(d.getDate() - ((d.getDay()+6)%7)); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function todayIdx(){return (new Date().getDay()+6)%7}
+function allItems(){var out=[];APP.tabs.forEach(function(t){t.blocks.forEach(function(b){if(b.kind==="phase"){b.items.forEach(function(i){out.push(i)})}})});return out}
+
+function setStatus(where){var el=document.getElementById("sync"); if(el){el.textContent = where==="account" ? "Progress saves to your account" : "Progress saves on this device"}}
+
+function changed(){
+  state.updated = Date.now();
+  var keys = Object.keys(state.habits).sort();
+  while(keys.length > 8){delete state.habits[keys.shift()]}
+  saveLocal();
+  if(ref){clearTimeout(pushTimer); pushTimer = setTimeout(pushDb, 800)}
+}
+function pushDb(){
+  if(!ref){return}
+  if(writing){dirty = true; return}
+  writing = true;
+  ref.set(JSON.parse(JSON.stringify(state))).then(function(){setStatus("account")}, function(){setStatus("device")}).then(function(){
+    writing = false;
+    if(dirty){dirty = false; pushDb()}
+  });
+}
+function wait(ms){return new Promise(function(r){setTimeout(r, ms)})}
+async function initDb(){
+  try{
+    var tries = 0;
+    while(!(window.claude && window.claude.use) && tries < 24){await wait(250); tries++}
+    if(!(window.claude && window.claude.use)){return}
+    var db = await window.claude.use("db");
+    if(!db){return}
+    var r = db.doc("plan/state");
+    var snap = await Promise.race([r.get(), wait(10000).then(function(){throw new Error("timeout")})]);
+    ref = r;
+    if(snap && snap.exists){
+      var remote = normalize(JSON.parse(JSON.stringify(snap.data() || {})));
+      if(remote.updated > state.updated){
+        var active = document.activeElement;
+        if(!(active && active.tagName === "TEXTAREA")){state = remote; saveLocal(); render()}
+      } else if(state.updated > remote.updated){pushDb()}
+    } else if(state.updated){pushDb()}
+    setStatus("account");
+  }catch(e){ref = null}
+}
+
+function renderHead(){
+  var items = allItems(), done = items.filter(function(i){return state.done[i.id]}).length;
+  document.getElementById("num").innerHTML = done + " <small>of " + items.length + " steps done</small>";
+  document.getElementById("bar").style.width = (items.length ? Math.round(done/items.length*100) : 0) + "%";
+  var nxt = items.filter(function(i){return !state.done[i.id]})[0];
+  document.getElementById("next").innerHTML = nxt ? "Next step: <b>" + esc(nxt.text) + "</b>" : "<b>Every step is done. Well earned.</b>";
+}
+function renderTabs(){
+  document.getElementById("tabs").innerHTML = APP.tabs.map(function(t){
+    return '<button class="tab" role="tab" id="tab-'+t.id+'" data-tab="'+t.id+'" aria-selected="'+(t.id===tab)+'">'+esc(t.label)+'</button>';
+  }).join("");
+}
+function blockHtml(b){
+  if(b.kind === "intro"){return '<p class="intro">'+esc(b.text)+'</p>'}
+  if(b.kind === "heading"){return '<h2>'+esc(b.text)+'</h2>'}
+  if(b.kind === "phase"){
+    var d = b.items.filter(function(i){return state.done[i.id]}).length;
+    return '<section class="phase"><div class="phase-head"><div class="phase-top"><span class="when">'+esc(b.when)+'</span><span class="count">'+d+' of '+b.items.length+'</span></div><h3>'+esc(b.title)+'</h3><p class="aim">'+esc(b.aim)+'</p></div><ul class="items">'+
+      b.items.map(function(i){
+        var on = !!state.done[i.id];
+        return '<li><button class="item" role="checkbox" aria-checked="'+on+'" data-item="'+i.id+'"><span class="box" aria-hidden="true">&#10003;</span><span><span class="txt">'+esc(i.text)+'</span>'+(i.why ? '<span class="why">'+esc(i.why)+'</span>' : '')+'</span></button></li>';
+      }).join("")+'</ul></section>';
+  }
+  if(b.kind === "cards"){
+    return '<div class="cards">'+b.cards.map(function(c){
+      return '<article class="card">'+(c.tag ? '<span class="tag">'+esc(c.tag)+'</span>' : '')+'<h3>'+esc(c.title)+'</h3><p>'+esc(c.body)+'</p>'+
+        (c.meta ? '<ul class="meta">'+c.meta.map(function(m){return '<li><b>'+esc(m[0])+':</b> '+esc(m[1])+'</li>'}).join("")+'</ul>' : '')+'</article>';
+    }).join("")+'</div>';
+  }
+  if(b.kind === "habits"){
+    var wk = weekKey(), w = state.habits[wk] || {}, t = todayIdx();
+    return '<section class="habits"><div><h3>'+esc(b.title)+'</h3><p class="aim">Week starting '+esc(wk.split("-").reverse().join("/"))+'. Tap a day when you have done it. A new week starts fresh each Monday.</p></div>'+
+      b.habits.map(function(h){
+        var row = w[h.id] || [];
+        return '<div class="habit"><span class="habit-name">'+esc(h.text)+'</span><div class="days">'+DAYS.map(function(dn, ix){
+          return '<button class="day'+(ix===t?' today':'')+'" data-habit="'+h.id+'" data-day="'+ix+'" aria-pressed="'+(!!row[ix])+'" aria-label="'+esc(h.text)+', day '+(ix+1)+'">'+dn+'</button>';
+        }).join("")+'</div></div>';
+      }).join("")+'</section>';
+  }
+  if(b.kind === "note"){
+    return '<div class="note"><label for="note-'+b.id+'">'+esc(b.title)+'</label><span class="hint">'+esc(b.hint)+'</span><textarea id="note-'+b.id+'" data-note="'+b.id+'">'+esc(state.notes[b.id] || "")+'</textarea></div>';
+  }
+  if(b.kind === "sources"){
+    return '<div class="sources"><span>'+esc(b.text)+'</span>'+b.links.map(function(l){return '<span>'+esc(l[0])+': '+esc(l[1])+'</span>'}).join("")+'</div>';
+  }
+  return "";
+}
+function renderMain(){
+  var t = APP.tabs.filter(function(x){return x.id===tab})[0];
+  document.getElementById("main").innerHTML = t.blocks.map(blockHtml).join("");
+}
+function render(){renderHead(); renderTabs(); renderMain()}
+
+document.addEventListener("click", function(e){
+  var el = e.target.closest ? e.target.closest("[data-tab],[data-item],[data-habit]") : null;
+  if(!el){return}
+  if(el.dataset.tab){tab = el.dataset.tab; renderTabs(); renderMain(); return}
+  if(el.dataset.item){
+    var id = el.dataset.item;
+    if(state.done[id]){delete state.done[id]} else {state.done[id] = true}
+    changed(); renderHead(); renderMain(); return;
+  }
+  if(el.dataset.habit){
+    var wk = weekKey(), h = el.dataset.habit, ix = Number(el.dataset.day);
+    if(!state.habits[wk]){state.habits[wk] = {}}
+    var row = (state.habits[wk][h] || [false,false,false,false,false,false,false]).slice();
+    row[ix] = !row[ix];
+    state.habits[wk][h] = row;
+    changed();
+    el.setAttribute("aria-pressed", String(row[ix]));
+  }
+});
+document.addEventListener("input", function(e){
+  var el = e.target;
+  if(el && el.dataset && el.dataset.note){state.notes[el.dataset.note] = el.value; changed()}
+});
+
+loadLocal();
+render();
+initDb();
+</script>
+</body>
+</html>
